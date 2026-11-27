@@ -27,17 +27,17 @@ Aplicación Android para escanear documentos usando OCR (Google ML Kit y Tessera
 
 ### Capturas de pantalla
 
-| Pantalla principal | Galería y escaneo | Texto detectado |
+| Pantalla principal | Galería | Texto detectado |
 |---|---|---|
 | ![Pantalla principal](screenshots/01-pantalla-principal.jpg) | ![Galería](screenshots/02-galeria.jpg) | ![Texto detectado](screenshots/03-texto-detectado.jpg) |
 
-| Exportar a Excel | Elegir formato | Historial de escaneos |
+| Resultado en Excel | Diálogo de exportar | Historial de escaneos |
 |---|---|---|
-| ![Exportar a Excel](screenshots/04-export-excel.jpg) | ![Diálogo de exportar](screenshots/05-dialogo-exportar.jpg) | ![Historial](screenshots/06-historial.jpg) |
+| ![Resultado en Excel](screenshots/04-export-excel.jpg) | ![Diálogo de exportar](screenshots/05-dialogo-exportar.jpg) | ![Historial](screenshots/06-historial.jpg) |
 
-| Resultado en Excel | Opciones de OCR |
+| Pantalla de recorte | Opciones de OCR |
 |---|---|
-| ![Resultado Excel](screenshots/07-excel-resultado.jpg) | ![Opciones](screenshots/08-opciones.jpg) |
+| ![Pantalla de recorte](screenshots/07-excel-resultado.jpg) | ![Opciones](screenshots/08-opciones.jpg) |
 
 ### Stack tecnológico
 
@@ -95,14 +95,14 @@ EscanerCSV is an Android application to scan documents using OCR (Google ML Kit 
 <table>
   <tr>
     <td><img src="screenshots/01-pantalla-principal.jpg" alt="Main screen" width="200"/></td>
-    <td><img src="screenshots/02-captura-camara.jpg" alt="Camera capture" width="200"/></td>
-    <td><img src="screenshots/03-seleccion-galeria.jpg" alt="Gallery selection" width="200"/></td>
-    <td><img src="screenshots/04-recorte-camara.jpg" alt="Camera crop" width="200"/></td>
+    <td><img src="screenshots/02-galeria.jpg" alt="Gallery" width="200"/></td>
+    <td><img src="screenshots/03-texto-detectado.jpg" alt="Text detected" width="200"/></td>
+    <td><img src="screenshots/04-export-excel.jpg" alt="Excel result" width="200"/></td>
   </tr>
   <tr>
-    <td><img src="screenshots/05-recorte-galeria.jpg" alt="Gallery crop" width="200"/></td>
-    <td><img src="screenshots/06-resultado-ocr.jpg" alt="OCR result" width="200"/></td>
-    <td><img src="screenshots/07-historial.jpg" alt="History" width="200"/></td>
+    <td><img src="screenshots/05-dialogo-exportar.jpg" alt="Export dialog" width="200"/></td>
+    <td><img src="screenshots/06-historial.jpg" alt="History" width="200"/></td>
+    <td><img src="screenshots/07-excel-resultado.jpg" alt="Crop screen" width="200"/></td>
     <td><img src="screenshots/08-opciones.jpg" alt="Options" width="200"/></td>
   </tr>
 </table>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:background="@drawable/galeria_item_bg"
+    android:layout_marginBottom="8dp"
+    android:gravity="center_vertical"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/imgMiniatura"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:background="@color/black"
+        android:contentDescription="Miniatura de imagen"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="12dp">
+
+        <TextView
+            android:id="@+id/txtNombreImagen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="imagen.jpg"
+            android:textSize="15sp"
+            android:textColor="@color/black"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtTamañoImagen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0 KB"
+            android:textSize="12sp"
+            android:textColor="@color/black" />
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@android:drawable/ic_menu_send"
+        android:contentDescription="Seleccionar" />
+
+</LinearLayout>

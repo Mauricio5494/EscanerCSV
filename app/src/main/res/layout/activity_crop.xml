@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:orientation="vertical">
+
+    <!-- Área de imagen: ocupa todo el espacio que deja el panel inferior -->
+    <FrameLayout
+        android:id="@+id/containerImagen"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Imagen a recortar con soporte para zoom y pan -->
+        <com.MGP.escanercsv.VistaImagenConZoom
+            android:id="@+id/imgACortar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Imagen a recortar" />
+
+        <!-- Overlay de regla de tercios (cuadrícula 3x3) -->
+        <com.MGP.escanercsv.VistaCuadrillaTercios
+            android:id="@+id/cuadrillaTercios"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible" />
+
+        <!-- Máscara semitransparente con agujero cuadrilátero -->
+        <com.MGP.escanercsv.VistaMascaraRecorte
+            android:id="@+id/vistaMascara"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Contenedor de las 4 líneas del marco del recorte -->
+        <FrameLayout
+            android:id="@+id/containerLineas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+
+        <!-- Manijas de las 4 esquinas (círculos, estilo CamScanner) -->
+        <View
+            android:id="@+id/manijaSuperiorIzquierda"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/crop_handle_circle" />
+
+        <View
+            android:id="@+id/manijaSuperiorDerecha"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/crop_handle_circle" />
+
+        <View
+            android:id="@+id/manijaInferiorIzquierda"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/crop_handle_circle" />
+
+        <View
+            android:id="@+id/manijaInferiorDerecha"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/crop_handle_circle" />
+
+        <!-- Manijas de los bordes medios -->
+        <View
+            android:id="@+id/manijaBordeSuperior"
+            android:layout_width="32dp"
+            android:layout_height="16dp"
+            android:background="@drawable/crop_handle_edge" />
+
+        <View
+            android:id="@+id/manijaBordeInferior"
+            android:layout_width="32dp"
+            android:layout_height="16dp"
+            android:background="@drawable/crop_handle_edge" />
+
+        <View
+            android:id="@+id/manijaBordeIzquierda"
+            android:layout_width="16dp"
+            android:layout_height="32dp"
+            android:background="@drawable/crop_handle_edge" />
+
+        <View
+            android:id="@+id/manijaBordeDerecha"
+            android:layout_width="16dp"
+            android:layout_height="32dp"
+            android:background="@drawable/crop_handle_edge" />
+
+        <!-- Lupa/magnifier -->
+        <com.MGP.escanercsv.VistaLupa
+            android:id="@+id/vistaLupa"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:visibility="invisible" />
+
+        <!-- Información del área de recorte: abajo a la izquierda -->
+        <TextView
+            android:id="@+id/txtInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="16dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:background="#88000000"
+            android:text="@string/activity_crop_area_recorte_corto"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+    </FrameLayout>
+
+    <!-- Barra de acciones rápidas (Izquierda / Derecha / Auto / Todo) -->
+    <LinearLayout
+        android:id="@+id/panelAccionesRapidas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#1a1a1a"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <ImageButton
+            android:id="@+id/btnIzquierda"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Alinear a la izquierda"
+            android:src="@drawable/ic_align_left"
+            android:tint="#00e5ff"
+            app:tint="#00e5ff" />
+
+        <ImageButton
+            android:id="@+id/btnDerecha"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Alinear a la derecha"
+            android:src="@drawable/ic_align_right"
+            android:tint="#00e5ff"
+            app:tint="#00e5ff" />
+
+        <ImageButton
+            android:id="@+id/btnRecorteAuto"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Recorte automático"
+            android:src="@drawable/ic_crop_auto"
+            android:tint="#00e5ff"
+            app:tint="#00e5ff" />
+
+        <ImageButton
+            android:id="@+id/btnTodo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Seleccionar todo"
+            android:src="@drawable/ic_select_all"
+            android:tint="#00e5ff"
+            app:tint="#00e5ff" />
+
+    </LinearLayout>
+
+    <!-- Barra inferior: Cancelar | separador | Aceptar -->
+    <LinearLayout
+        android:id="@+id/panelControlesInferior"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1a1a1a"
+        android:orientation="horizontal"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/btnCancelar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="start"
+            android:paddingStart="24dp"
+            android:text="✕"
+            android:textColor="#00e5ff"
+            android:textSize="32sp" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:background="#444444" />
+
+        <TextView
+            android:id="@+id/btnAceptar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:paddingEnd="24dp"
+            android:text="✓"
+            android:textColor="#00e5ff"
+            android:textSize="32sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Por defecto: ningún tráfico claro. Solo HTTPS hacia dominios de confianza. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">tudominio.com</domain>
+    </domain-config>
+
+    <!-- Desarrollo local: permite HTTP sin cifrar solo hacia el servidor de créditos. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">192.168.1.7</domain>
+    </domain-config>
+</network-security-config>

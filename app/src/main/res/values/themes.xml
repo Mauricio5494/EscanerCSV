@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.EscanerCSV" parent="Theme.MaterialComponents.Light.NoActionBar" />
+
+    <style name="Widget.EscanerCSV.BottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView.Colored">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.EscanerCSV.BottomNavigation</item>
+    </style>
+
+    <style name="ThemeOverlay.EscanerCSV.BottomNavigation" parent="">
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/purple_700</item>
+    </style>
+
+</resources>

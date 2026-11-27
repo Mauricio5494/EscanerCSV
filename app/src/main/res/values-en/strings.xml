@@ -1,0 +1,224 @@
+<resources>
+    <string name="app_name">EscanerCSV</string>
+
+    <!-- Pantalla principal -->
+    <string name="home_titulo">EscanerCSV</string>
+    <string name="home_subtitulo">Image to CSV reader</string>
+    <string name="home_instruccion">Select an option to start.</string>
+    <string name="btn_camara">Scan with camera</string>
+    <string name="btn_galeria">Scan from gallery</string>
+    <string name="btn_donar">Donate if I was helpful!</string>
+    <string name="version_app">v0.0.3b-3</string>
+
+    <!-- Historial -->
+    <string name="historial_titulo">Scan history</string>
+    <string name="historial_info_inicial">Tap a record to view its content</string>
+    <string name="btn_refrescar">Refresh</string>
+    <string name="btn_borrar_historial">Clear history</string>
+    <string name="dialogo_borrar_titulo">Clear history</string>
+    <string name="dialogo_borrar_mensaje">Delete all saved conversion records? This action cannot be undone.</string>
+    <string name="dialogo_borrar_positivo">Delete all</string>
+    <string name="dialogo_borrar_negativo">Cancel</string>
+    <string name="toast_historial_borrado">History cleared</string>
+    <string name="toast_historial_no_borrado">Could not clear part of the history</string>
+    <string name="historial_vacio">No saved conversions yet.\nScan an image and export to CSV/HTML/XLSX to see records here.</string>
+    <string name="historial_disponible">%d record(s) available. Tap one to view its content.</string>
+    <string name="historial_archivo_no_existe">The file no longer exists: %s</string>
+    <string name="historial_archivo_no_existe_corto">The file no longer exists</string>
+    <string name="historial_xlsx_titulo">XLSX file: %s</string>
+    <string name="historial_xlsx_tamaño">Size: %s</string>
+    <string name="historial_xlsx_fecha">Date: %s</string>
+    <string name="historial_xlsx_instruccion">Open this file with a spreadsheet app.</string>
+    <string name="historial_archivo_detalle">File: %1$s\nFormat: %2$s\nDate: %3$s\nSize: %4$s\n\n%5$s</string>
+    <string name="historial_contenido_truncado">… (content truncated, open the full file to see everything)</string>
+    <string name="historial_error_leer">Error reading file: %s</string>
+    <string name="historial_compartir_con">Open %s with:</string>
+
+    <!-- Cámara y Galería -->
+    <string name="camara_titulo">Camera</string>
+    <string name="camara_subtitulo">Take a photo to crop and scan</string>
+    <string name="galeria_titulo">Gallery</string>
+    <string name="galeria_subtitulo">Select an image to crop and scan</string>
+    <string name="btn_tomar_foto">Take photo</string>
+    <string name="btn_abrir_galeria">Open gallery</string>
+    <string name="etiqueta_texto_detectado">Detected text:</string>
+    <string name="btn_guardar_csv">Save CSV</string>
+    <string name="btn_ver_csv">View CSV in app</string>
+    <string name="btn_otra_pasada">Another OCR pass</string>
+
+    <!-- Diálogos y estados de escaneo -->
+    <string name="dialogo_procesando_titulo">Processing</string>
+    <string name="dialogo_procesando_mensaje">Extracting text from image…</string>
+    <string name="estado_pasada_ocr">OCR pass %d…</string>
+    <string name="estado_no_recargar">Could not reload the image for another pass</string>
+    <string name="estado_texto_detectado">Text detected correctly</string>
+    <string name="estilo_tabla_detectado">Table style detected (confidence: %d%%)</string>
+    <string name="csv_guardado_en">CSV saved at: %s</string>
+    <string name="error_guardar_csv">Error saving CSV: %s</string>
+    <string name="toast_csv_guardado">CSV saved at: %s</string>
+
+    <!-- Cámara -->
+    <string name="dialogo_camara_no_disponible_titulo">Camera not available</string>
+    <string name="dialogo_camara_no_disponible_mensaje">Could not open the camera.</string>
+    <string name="estado_permisos_concedidos">Permissions granted</string>
+    <string name="estado_permisos_denegados">Permissions denied</string>
+
+    <!-- Botón ver texto detectado -->
+    <string name="btn_ver_texto_detectado">View detected text</string>
+    <string name="dialogo_texto_detectado_titulo">Detected text</string>
+
+    <!-- Permisos -->
+    <string name="dialogo_permisos_titulo">Permissions required</string>
+    <string name="dialogo_permisos_mensaje">Permissions are required to continue.</string>
+    <string name="dialogo_permisos_positivo">Go to Settings</string>
+
+    <!-- Recorte (CropActivity) -->
+    <string name="activity_crop_area_recorte">Area: %1$d × %2$d px</string>
+    <string name="activity_crop_area_recorte_corto">Area: 0 x 0 px</string>
+    <string name="activity_crop_hoja_calculo_label">Spreadsheet · </string>
+    <string name="activity_crop_error_no_imagen">Error: no image received</string>
+    <string name="activity_crop_error_cargar_imagen">Error loading image</string>
+    <string name="activity_crop_recorte_pequeno">Crop area too small</string>
+    <string name="activity_crop_error_recortar">Error cropping: %s</string>
+    <string name="activity_crop_dialogo_titulo">Spreadsheet detected</string>
+    <string name="activity_crop_dialogo_mensaje">Include column letters (A, B, C…) and row numbers (1, 2, 3…) from the first column and first row to achieve a 1:1 crop with the original table.</string>
+    <string name="activity_crop_dialogo_positivo">Understood</string>
+
+    <!-- Sección escaneo en la nube (Opciones) -->
+    <string name="seccion_nube">Cloud scanning</string>
+    <string name="seccion_nube_proximamente">Cloud scanning - Coming soon</string>
+    <string name="modo_en_linea">Online mode</string>
+    <string name="modo_sin_conexion_descripcion">Disabled = offline scanning, free and unlimited, but less accurate.</string>
+    <string name="creditos_restantes">Remaining credits: %d</string>
+    <string name="url_servidor_creditos">http://192.168.1.7:8000</string>
+    <string name="api_key_servidor">d26a626d21a13f191e16394d58b594313aae4d67ba93462242b237912d3de4fe</string>
+    <string name="activacion_pendiente">Activation status: pending payment</string>
+    <string name="activacion_activa">Activation status: active</string>
+    <string name="activacion_sin_creditos">Activation status: no credits</string>
+    <string name="motor_nube">Cloud engine</string>
+    <string name="motor_google">Google Document AI (primary)</string>
+    <string name="motor_aws">AWS Textract (secondary)</string>
+    <string name="comprar_creditos">Buy credits</string>
+    <string name="enviar_comprobante">Send payment receipt</string>
+    <string name="actualizar_creditos">Update credits</string>
+    <string name="canjear_codigo">Redeem activation code</string>
+    <string name="url_paypal">https://paypal.me/RE0nline</string>
+    <string name="paypal_instrucciones">Pay on PayPal.me and send the receipt to the owner so they activate your credits.</string>
+
+    <!-- Aviso modo sin conexión -->
+    <string name="aviso_sin_conexion">Offline mode enabled. Scanning is free and unlimited, but less accurate than cloud scanning.</string>
+
+    <!-- Aviso de cloud scanning bloqueado -->
+    <string name="aviso_cloud_proximamente">Cloud scanning will be available soon. All controls in this section are disabled until the infrastructure is activated.</string>
+
+    <!-- Diálogos de exportación con motor cloud -->
+    <string name="dialogo_sin_creditos_titulo">No credits available</string>
+    <string name="dialogo_sin_creditos_mensaje">You dont have credits to export in the cloud. Buy credits at %s and send the receipt to the owner so they activate your credits.</string>
+    <string name="btn_abrir_paypal">Open PayPal</string>
+    <string name="btn_seguir_sin_conexion">Continue offline</string>
+    <string name="btn_opciones">Options</string>
+    <string name="dialogo_confirmacion_titulo">Export to cloud</string>
+    <string name="dialogo_confirmacion_mensaje" formatted="false">1 credit will be spent (%d remaining). Engine: %s.\nExport to cloud?</string>
+    <string name="btn_continuar">Continue</string>
+    <string name="btn_cambiar_offline">Switch to offline mode</string>
+    <string name="btn_cancelar">Cancel</string>
+    <string name="exito_exportacion_nube" formatted="false">Exported to cloud with %s. Remaining credits: %d.</string>
+    <string name="error_sin_respuesta">Your credits have not been activated yet. Wait for the owners confirmation or write to them again.</string>
+    <string name="error_red">Could not connect to the server. Check your connection and try again.</string>
+
+    <!-- Pantalla de Opciones -->
+    <string name="titulo_opciones">Options</string>
+    <string name="subtitulo_opciones">Configure the OCR engine and language for text recognition.</string>
+    <string name="motor_ocr_titulo">OCR Engine</string>
+    <string name="motor_ocr_descripcion">ML Kit is more accurate; Tesseract works offline.</string>
+    <string name="idioma_mlkit_titulo">Language for MLKit</string>
+    <string name="idioma_mlkit_descripcion">Changes apply to the next scan.</string>
+    <string name="idioma_app_titulo">App language</string>
+    <string name="idioma_app_descripcion">The language applies when you restart the screen.</string>
+
+    <!-- Nombres de motores de OCR -->
+    <string name="motor_mlkit">ML Kit (Google)</string>
+    <string name="motor_tesseract">Tesseract (offline)</string>
+
+    <!-- Idiomas disponibles -->
+    <string name="idioma_espanol">Spanish</string>
+    <string name="idioma_ingles">English</string>
+
+    <!-- Diálogos de canje de código -->
+    <string name="dialogo_canjear_titulo">Redeem activation code</string>
+    <string name="dialogo_canjear_mensaje">Enter the activation code and its signature that the owner gave you after verifying your payment on PayPal.me.</string>
+    <string name="hint_codigo_activacion">Activation code</string>
+    <string name="hint_firma">Signature (HMAC)</string>
+    <string name="btn_canjear">Redeem</string>
+    <string name="dialogo_campos_incompletos_titulo">Incomplete fields</string>
+    <string name="dialogo_campos_incompletos_mensaje">Fill in both fields</string>
+    <string name="btn_aceptar">OK</string>
+
+    <!-- Validaciones de integridad al canjear -->
+    <string name="error_root_titulo">Rooted device</string>
+    <string name="error_root_mensaje">Cannot redeem on a rooted device.</string>
+    <string name="error_debugger_titulo">Debugger connected</string>
+    <string name="error_debugger_mensaje">Cannot redeem with a debugger connected.</string>
+    <string name="error_firma_titulo">Invalid signature</string>
+    <string name="error_firma_mensaje">Invalid app signature.</string>
+    <string name="canje_exitoso_titulo">Successful redeem</string>
+    <string name="canje_fallido_titulo">Redeem failed</string>
+
+    <string-array name="motores_ocr">
+        <item>ML Kit (Google)</item>
+        <item>Tesseract (offline)</item>
+    </string-array>
+
+    <string-array name="idiomas_disponibles">
+        <item>Spanish</item>
+        <item>English</item>
+    </string-array>
+
+    <string-array name="idiomas_app">
+        <item>Spanish</item>
+        <item>English</item>
+    </string-array>
+
+    <!-- ExportManager -->
+    <string name="exportar_no_texto">No text detected to export</string>
+    <string name="exportar_abriendo_dialogo">Opening export format dialog…</string>
+    <string name="dialogo_formato_titulo">Export in which format?</string>
+    <string name="opcion_csv_coma">CSV with comma (,) - for mobile Excel</string>
+    <string name="opcion_csv_puntoycoma">CSV with semicolon (;) - for desktop Excel</string>
+    <string name="opcion_html">HTML with visual styles - table with colors and borders</string>
+    <string name="opcion_xlsx">XLSX - native Excel format with cell formatting</string>
+    <string name="estado_csv_coma">CSV generated with comma separator (,)</string>
+    <string name="estado_csv_puntoycoma">CSV generated with semicolon separator (;)</string>
+    <string name="estado_html_generado">HTML with visual styles generated</string>
+    <string name="estado_xlsx_generado">XLSX with cell formatting generated</string>
+    <string name="exportado_csv">Exported to CSV: %s</string>
+    <string name="datos_guardados_csv">Data saved in CSV: %1$s\n%2$s</string>
+    <string name="error_escribir_csv">Error writing CSV: %s</string>
+    <string name="exportado_html">Exported to HTML: %s</string>
+    <string name="datos_guardados_html">Data saved in HTML: %1$s\n%2$s</string>
+    <string name="error_escribir_html">Error writing HTML: %s</string>
+    <string name="exportado_xlsx">Exported to XLSX: %s</string>
+    <string name="datos_guardados_xlsx">Data saved in XLSX: %s</string>
+    <string name="error_escribir_xlsx">Error writing XLSX: %s</string>
+    <string name="csv_listo_abrir">CSV ready to open: %s</string>
+    <string name="csv_generado_listo">CSV generated and ready to open</string>
+    <string name="error_compartir_csv">Error sharing CSV: %s</string>
+    <string name="html_listo_abrir">HTML ready to open: %s</string>
+    <string name="html_generado_listo">HTML generated and ready to open</string>
+    <string name="error_compartir_html">Error sharing HTML: %s</string>
+    <string name="xlsx_listo_abrir">XLSX ready to open: %s</string>
+    <string name="xlsx_generado_listo">XLSX generated and ready to open</string>
+    <string name="error_compartir_xlsx">Error sharing XLSX: %s</string>
+    <string name="compartir_csv_con">Open CSV with:</string>
+    <string name="compartir_html_con">Open HTML with:</string>
+    <string name="compartir_xlsx_con">Open XLSX with:</string>
+
+    <!-- ChangelogManager -->
+    <string name="changelog_titulo">Whats new in %s</string>
+    <string name="changelog_positivo">Understood</string>
+
+    <!-- Menú inferior -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_options">Options</string>
+</resources>

@@ -9,6 +9,7 @@ Aplicación Android para escanear documentos con OCR y exportar los resultados a
 
 ---
 
+<a id="escanercsv-es"></a>
 ## EscanerCSV
 
 Aplicación Android para escanear documentos usando OCR (Google ML Kit y Tesseract) y exportar la información extraída a archivos CSV, HTML y XLSX. Incluye pantalla de recorte de imagen, historial de escaneos persistente, pantalla de opciones y modo sin conexión.
@@ -74,6 +75,7 @@ v0.0.3b-3
 
 ---
 
+<a id="escanercsv-en"></a>
 ## EscanerCSV
 
 EscanerCSV is an Android application to scan documents using OCR (Google ML Kit and Tesseract) and export the extracted information to CSV, HTML, and XLSX files. It includes an image crop screen, persistent scan history, options screen, and offline mode.

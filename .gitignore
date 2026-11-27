@@ -1,0 +1,63 @@
+# Archivos generados por Android Studio y Gradle
+*.iml
+.gradle/
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Configuración del IDE (IntelliJ / Android Studio)
+.idea/
+*.iws
+*.ipr
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*~
+
+# Entorno virtual de Python (backend)
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Variables de entorno y secretos (nunca se suben)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.venv/
+
+# Credenciales de Google y claves de API
+escanercsv-*.json
+service-account-*.json
+google-services.json
+google-services*.json
+*-credentials.json
+client_secret*.json
+
+# Keystores y claves de firma de la app
+*.keystore
+*.jks
+*.pkcs12
+*.pem
+*.key
+signing-config*
+keystore.properties
+
+# Archivos de configuración con secretos
+secrets.xml
+secrets.properties
+
+# Bases de datos locales
+*.db
+*.db-journal
+
+# Logs
+*.log
+
+# Android Studio heap dumps
+*.hprof

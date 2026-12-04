@@ -5,7 +5,7 @@ Aplicación Android para escanear documentos con OCR y exportar los resultados a
 [Español](#escanercsv-es) [English](#escanercsv-en)
 
 ![Android](https://img.shields.io/badge/Android-29%2B-green?style=for-the-badge)
-![Versión](https://img.shields.io/badge/v0.0.3b-3-blue?style=for-the-badge)
+![Versión](https://img.shields.io/badge/v0.0.4b-Experimental-blue?style=for-the-badge)
 
 ---
 
@@ -71,7 +71,7 @@ Descarga el APK de la última versión (v0.0.3b-3) desde las releases del reposi
 
 ### Versión actual
 
-v0.0.3b-3
+v0.0.4b-Experimental
 
 ---
 
@@ -140,7 +140,7 @@ Download the APK from the latest release (v0.0.3b-3) in the repository releases 
 
 ### Current version
 
-v0.0.3b-3
+v0.0.4b-Experimental
 
 ### Licencia
 

@@ -51,6 +51,10 @@ class CropActivity : AppCompatActivity() {
     private lateinit var btnRecorteAuto: ImageButton
     private lateinit var btnTodo: ImageButton
 
+    // Botón opcional: activar bitmapeado (preprocesamiento) después del recorte
+    private lateinit var btnActivarBitmapeado: TextView
+    private var bitmapRecortado: Bitmap? = null
+
     private var uriOriginal: Uri? = null
     private var bitmapOriginal: Bitmap? = null
     private var esHojaCalculo = false
@@ -70,6 +74,8 @@ class CropActivity : AppCompatActivity() {
         private const val MANIJA_BORDE_INFERIOR = 5
         private const val MANIJA_BORDE_IZQUIERDA = 6
         private const val MANIJA_BORDE_DERECHA = 7
+
+        private const val CODIGO_BITMAPEADO = 200
     }
 
     // Aspect ratio fijo para tablas (16:9 = ancho/alto)
@@ -139,6 +145,13 @@ class CropActivity : AppCompatActivity() {
         btnDerecha = findViewById(R.id.btnDerecha)
         btnRecorteAuto = findViewById(R.id.btnRecorteAuto)
         btnTodo = findViewById(R.id.btnTodo)
+
+        btnActivarBitmapeado = findViewById(R.id.btnActivarBitmapeado)
+        btnActivarBitmapeado.setOnClickListener {
+            if (bitmapRecortado != null) {
+                guardarRecorteYLanzarBitmapeado()
+            }
+        }
 
         uriOriginal = intent.getParcelableExtra("uriImagen")
         aspectoFijo = intent.getBooleanExtra("aspectoFijo", false)
@@ -218,7 +231,14 @@ class CropActivity : AppCompatActivity() {
             }
         })
 
-        btnAceptar.setOnClickListener { aplicarRecorte() }
+        btnAceptar.setOnClickListener {
+            if (bitmapRecortado != null) {
+                // Ya se aplicó el recorte, finalizar con el resultado
+                finalizarConRecorte()
+            } else {
+                aplicarRecorte()
+            }
+        }
 
         btnCancelar.setOnClickListener {
             setResult(Activity.RESULT_CANCELED)
@@ -700,7 +720,7 @@ class CropActivity : AppCompatActivity() {
                 return
             }
 
-            val bitmapRecortado = Bitmap.createBitmap(
+            bitmapRecortado = Bitmap.createBitmap(
                 bitmapOriginal!!,
                 left,
                 top,
@@ -708,24 +728,65 @@ class CropActivity : AppCompatActivity() {
                 bottom - top
             )
 
-            val archivoTemporal = File(
-                cacheDir,
-                "recorte_${System.currentTimeMillis()}.jpg"
-            )
-            val salida = FileOutputStream(archivoTemporal)
-            bitmapRecortado.compress(Bitmap.CompressFormat.JPEG, 90, salida)
-            salida.flush()
-            salida.close()
-
-            val uriRecortado = Uri.fromFile(archivoTemporal)
-
-            val intentResultado = Intent()
-            intentResultado.putExtra("uriRecortado", uriRecortado)
-            setResult(Activity.RESULT_OK, intentResultado)
-            finish()
+            // Mostrar el botón de bitmapeado después del recorte exitoso
+            btnActivarBitmapeado.visibility = android.view.View.VISIBLE
 
         } catch (e: Exception) {
-            Toast.makeText(this, getString(R.string.activity_crop_error_recortar, e.message ?: "desconocido"), Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.activity_crop_error_recortar, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** Finaliza con el recorte aplicado y devuelve el resultado al fragmento. */
+    private fun finalizarConRecorte() {
+        bitmapRecortado ?: return
+
+        val archivoTemporal = File(
+            cacheDir,
+            "recorte_${System.currentTimeMillis()}.jpg"
+        )
+        val salida = FileOutputStream(archivoTemporal)
+        bitmapRecortado!!.compress(Bitmap.CompressFormat.JPEG, 90, salida)
+        salida.flush()
+        salida.close()
+
+        val uriRecortado = Uri.fromFile(archivoTemporal)
+
+        val intentResultado = Intent()
+        intentResultado.putExtra("uriRecortado", uriRecortado)
+        setResult(Activity.RESULT_OK, intentResultado)
+        finish()
+    }
+
+    /** Guarda el recorte en un archivo temporal y lanza PreprocesamientoActivity con su URI. */
+    private fun guardarRecorteYLanzarBitmapeado() {
+        bitmapRecortado ?: return
+
+        val archivoTemporal = File(
+            cacheDir,
+            "recorte_${System.currentTimeMillis()}.jpg"
+        )
+        val salida = FileOutputStream(archivoTemporal)
+        bitmapRecortado!!.compress(Bitmap.CompressFormat.JPEG, 90, salida)
+        salida.flush()
+        salida.close()
+
+        val uriRecortado = Uri.fromFile(archivoTemporal)
+
+        val intent = Intent(this@CropActivity, PreprocesamientoActivity::class.java)
+        intent.putExtra("uriRecortado", uriRecortado)
+        startActivityForResult(intent, CODIGO_BITMAPEADO)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == CODIGO_BITMAPEADO && resultCode == Activity.RESULT_OK && data != null) {
+            val uriBitmapado = data.getParcelableExtra<Uri>("uriBitmapado")
+            if (uriBitmapado != null) {
+                val intentResultado = Intent()
+                intentResultado.putExtra("uriRecortado", uriBitmapado)
+                setResult(Activity.RESULT_OK, intentResultado)
+                finish()
+            }
         }
     }
 

@@ -31,6 +31,11 @@ android {
         exclude("META-INF/*.SF")
         exclude("META-INF/*.DSA")
         exclude("META-INF/*.RSA")
+        exclude("META-INF/DEPENDENCIES")
+        exclude("META-INF/DEPENDENCIES.txt")
+        exclude("META-INF/dependencies.txt")
+        exclude("META-INF/LICENSE.txt")
+        exclude("META-INF/NOTICE.txt")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -80,6 +85,15 @@ dependencies {
     // Apache POI para generar XLSX compatible con Excel de escritorio
     implementation(libs.poi)
     implementation(libs.poiOoxml)
+
+    // Apache PDFBox para Android (puerto sin dependencias de java.awt, compatible con Android).
+    // Fuentes vendored directamente en app/src/main/java/com/tom_roush/pdfbox (versión 2.0.27.0)
+    // porque el repositorio oficial de Tom Roush está caído y la versión precacheada en JitPack
+    // (v2.0.7.0) tiene un bug en el <clinit> de PDFTextStripper (recurso BidiMirroring.txt ausente
+    // -> NPE). Se inicializa PDFBoxResourceLoader con el Context en PdfTableExtractor.init.
+    implementation("org.bouncycastle:bcprov-jdk15to18:1.73")
+    implementation("org.bouncycastle:bcpkix-jdk15to18:1.73")
+    implementation("org.bouncycastle:bcutil-jdk15to18:1.73")
 
     // Tesseract OCR (tess-two) como segunda opción offline de OCR
     implementation(libs.tessTwo)

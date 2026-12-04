@@ -41,6 +41,7 @@
     <string name="galeria_subtitulo">Selecciona una imagen para recortar y escanear</string>
     <string name="btn_tomar_foto">Tomar foto</string>
     <string name="btn_abrir_galeria">Abrir galería</string>
+    <string name="btn_abrir_pdf">Seleccionar PDF</string>
     <string name="etiqueta_texto_detectado">Texto detectado:</string>
     <string name="btn_guardar_csv">Guardar CSV</string>
     <string name="btn_ver_csv">Ver CSV en la app</string>
@@ -67,6 +68,15 @@
     <string name="btn_ver_texto_detectado">Ver texto detectado</string>
     <string name="dialogo_texto_detectado_titulo">Texto detectado</string>
 
+    <!-- PDF -->
+    <string name="pdf_pagina">Página %1$d de %2$d</string>
+    <string name="pdf_btn_anterior">Anterior</string>
+    <string name="pdf_btn_siguiente">Siguiente</string>
+    <string name="pdf_btn_procesar">Procesar esta página</string>
+    <string name="pdf_btn_exportar_xlsx">Exportar a XLSX desde PDF</string>
+    <string name="pdf_error_render">No se pudo renderizar la página del PDF</string>
+    <string name="pdf_no_es_pdf">El archivo seleccionado no es un PDF válido</string>
+
     <!-- Permisos -->
     <string name="dialogo_permisos_titulo">Permisos requeridos</string>
     <string name="dialogo_permisos_mensaje">Se necesitan permisos para continuar.</string>
@@ -83,6 +93,18 @@
     <string name="activity_crop_dialogo_titulo">Hoja de cálculo detectada</string>
     <string name="activity_crop_dialogo_mensaje">Incluye las letras de columna (A, B, C…) y los números de fila (1, 2, 3…) desde la primera columna y la primera fila para lograr un recorte 1:1 con la tabla original.</string>
     <string name="activity_crop_dialogo_positivo">Entendido</string>
+    <string name="btn_activar_bitmapeado">Activar bitmapeado</string>
+
+    <!-- Preprocesamiento de imagen -->
+    <string name="preprocesamiento_titulo">Bitmapeado para OCR</string>
+    <string name="preprocesamiento_subtitulo">Ajusta los filtros para mejorar la lectura de texto</string>
+    <string name="preprocesamiento_umbral">Umbral de binarización</string>
+    <string name="preprocesamiento_contraste">Contraste</string>
+    <string name="preprocesamiento_grises">Escala de grises</string>
+    <string name="preprocesamiento_escala">Escalado de imagen</string>
+    <string name="preprocesamiento_sharpening">Realce de bordes</string>
+    <string name="preprocesamiento_aplicar">Aplicar y continuar con OCR</string>
+    <string name="preprocesamiento_cancelar">Cancelar y usar imagen original</string>
 
     <!-- Sección escaneo en la nube (Opciones) -->
     <string name="seccion_nube">Escaneo en la nube</string>

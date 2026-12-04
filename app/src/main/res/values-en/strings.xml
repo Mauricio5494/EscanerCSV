@@ -8,7 +8,7 @@
     <string name="btn_camara">Scan with camera</string>
     <string name="btn_galeria">Scan from gallery</string>
     <string name="btn_donar">Donate if I was helpful!</string>
-    <string name="version_app">v0.0.3b-3</string>
+    <string name="version_app">v0.0.4b-Experimental</string>
 
     <!-- Historial -->
     <string name="historial_titulo">Scan history</string>
@@ -41,6 +41,7 @@
     <string name="galeria_subtitulo">Select an image to crop and scan</string>
     <string name="btn_tomar_foto">Take photo</string>
     <string name="btn_abrir_galeria">Open gallery</string>
+    <string name="btn_abrir_pdf">Select PDF</string>
     <string name="etiqueta_texto_detectado">Detected text:</string>
     <string name="btn_guardar_csv">Save CSV</string>
     <string name="btn_ver_csv">View CSV in app</string>
@@ -67,6 +68,14 @@
     <string name="btn_ver_texto_detectado">View detected text</string>
     <string name="dialogo_texto_detectado_titulo">Detected text</string>
 
+    <!-- PDF -->
+    <string name="pdf_pagina">Page %1$d of %2$d</string>
+    <string name="pdf_btn_anterior">Previous</string>
+    <string name="pdf_btn_siguiente">Next</string>
+    <string name="pdf_btn_procesar">Process this page</string>
+    <string name="pdf_error_render">Could not render PDF page</string>
+    <string name="pdf_no_es_pdf">The selected file is not a valid PDF</string>
+
     <!-- Permisos -->
     <string name="dialogo_permisos_titulo">Permissions required</string>
     <string name="dialogo_permisos_mensaje">Permissions are required to continue.</string>
@@ -83,6 +92,18 @@
     <string name="activity_crop_dialogo_titulo">Spreadsheet detected</string>
     <string name="activity_crop_dialogo_mensaje">Include column letters (A, B, C…) and row numbers (1, 2, 3…) from the first column and first row to achieve a 1:1 crop with the original table.</string>
     <string name="activity_crop_dialogo_positivo">Understood</string>
+    <string name="btn_activar_bitmapeado">Enable bitmaping</string>
+
+    <!-- Image preprocessing -->
+    <string name="preprocesamiento_titulo">Bitmaping for OCR</string>
+    <string name="preprocesamiento_subtitulo">Adjust filters to improve text reading</string>
+    <string name="preprocesamiento_umbral">Binarization threshold</string>
+    <string name="preprocesamiento_contraste">Contrast</string>
+    <string name="preprocesamiento_grises">Grayscale</string>
+    <string name="preprocesamiento_escala">Image scaling</string>
+    <string name="preprocesamiento_sharpening">Edge enhancement</string>
+    <string name="preprocesamiento_aplicar">Apply and continue with OCR</string>
+    <string name="preprocesamiento_cancelar">Cancel and use original image</string>
 
     <!-- Sección escaneo en la nube (Opciones) -->
     <string name="seccion_nube">Cloud scanning</string>

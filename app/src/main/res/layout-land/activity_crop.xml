@@ -179,6 +179,22 @@
 
         </LinearLayout>
 
+        <!-- Botón opcional: Activar bitmapeado -->
+        <TextView
+            android:id="@+id/btnActivarBitmapeado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bitmapeado"
+            android:textColor="#00e5ff"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="6dp"
+            android:background="#3300e5ff"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="12dp" />
+
         <!-- Barra inferior: Cancelar | separador | Aceptar (en horizontal, sin label intermedio) -->
         <LinearLayout
             android:id="@+id/panelControlesInferior"

@@ -37,25 +37,33 @@ class OcrMlkit(private val contexto: Context) : OcrEngine {
 
         val imagen = InputImage.fromBitmap(bitmap, 0)
         val task = reconocedor.process(imagen)
-        val resultado: Text = Tasks.await(task)
-        ultimoTextoReconocido = resultado
+        return try {
+            val resultado: Text = Tasks.await(task)
+            ultimoTextoReconocido = resultado
 
-        val bloques = resultado.textBlocks.mapNotNull { bloque: TextBlock ->
-            val box: Rect? = bloque.boundingBox
-            if (box == null) return@mapNotNull null
-            OcrBloque(
-                texto = bloque.text,
-                izquierda = box.left,
-                superior = box.top,
-                derecha = box.right,
-                inferior = box.bottom
+            val bloques = resultado.textBlocks.mapNotNull { bloque: TextBlock ->
+                val box: Rect? = bloque.boundingBox
+                if (box == null) return@mapNotNull null
+                OcrBloque(
+                    texto = bloque.text,
+                    izquierda = box.left,
+                    superior = box.top,
+                    derecha = box.right,
+                    inferior = box.bottom
+                )
+            }
+
+            OcrResult(
+                texto = resultado.text,
+                bloques = bloques
             )
+        } catch (e: Exception) {
+            // ML Kit puede fallar si el pipeline de VisionKit devuelve resultado vacío
+            // (por ejemplo, con imágenes preprocesadas demasiado agresivas).
+            // Devolvemos un resultado vacío en lugar de crashear.
+            ultimoTextoReconocido = null
+            OcrResult(texto = "", bloques = emptyList())
         }
-
-        return OcrResult(
-            texto = resultado.text,
-            bloques = bloques
-        )
     }
 
     override fun liberar() {

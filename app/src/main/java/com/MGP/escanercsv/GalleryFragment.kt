@@ -20,7 +20,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
@@ -29,7 +31,11 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.MGP.escanercsv.ocr.OcrManager
 import com.MGP.escanercsv.ocr.OcrResult
+import com.MGP.escanercsv.ocr.ImagePreprocessor
+import com.MGP.escanercsv.pdf.PdfPageRenderer
+import com.MGP.escanercsv.pdf.PdfTableExtractor
 import com.google.mlkit.vision.text.Text
+import com.MGP.escanercsv.tabla.TableDetector
 import com.MGP.escanercsv.tabla.estilo.TablaEstiloDetector
 import com.MGP.escanercsv.credito.CreditosStore
 import com.MGP.escanercsv.cloud.CloudScanResponse
@@ -72,11 +78,27 @@ class GalleryFragment : Fragment() {
     private lateinit var prefs: SharedPreferences
     private var contenidoCsvPendiente: String? = null
 
+    // --- Campos de PDF ---
+    private lateinit var btnAbrirPdf: Button
+    private lateinit var layoutControlesPdf: LinearLayout
+    private lateinit var btnPdfAnterior: Button
+    private lateinit var btnPdfSiguiente: Button
+    private lateinit var txtPaginaPdf: TextView
+    private lateinit var btnProcesarPdf: Button
+    private lateinit var btnExportarXlsxPdf: Button
+    private lateinit var pdfRenderer: PdfPageRenderer
+    private lateinit var pdfTableExtractor: PdfTableExtractor
+    private var uriPdfSeleccionada: Uri? = null
+    private var paginaActualPdf = 0
+    private var totalPaginasPdf = 0
+    private var bitmapPaginaPdf: Bitmap? = null
+
     companion object {
         private const val CODIGO_PERMISOS = 100
         private const val CODIGO_GALERIA = 102
         private const val CODIGO_CORTE = 103
         private const val CODIGO_GUARDAR_CSV_COMO = 104
+        private const val CODIGO_ABRIR_PDF = 105
     }
 
     override fun onCreateView(
@@ -122,6 +144,9 @@ class GalleryFragment : Fragment() {
         prefs = requireContext().getSharedPreferences("escanercsv_prefs", Context.MODE_PRIVATE)
         CreditosStore.init(requireContext().applicationContext)
 
+        pdfRenderer = PdfPageRenderer(requireContext().applicationContext)
+        pdfTableExtractor = PdfTableExtractor(requireContext().applicationContext)
+
         exportManager.onGuardarCsvComo = { contenido ->
             contenidoCsvPendiente = contenido
             val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
@@ -139,6 +164,10 @@ class GalleryFragment : Fragment() {
 
         btnGuardarCSV.setOnClickListener {
             Log.d(TAG, "btnGuardarCSV clickeado")
+            if (ultimoResultadoOcr == null) {
+                Toast.makeText(requireContext(), requireContext().getString(R.string.exportar_no_texto), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             exportarConCredito {
                 exportManager.exportarACsv(textoDetectado, ultimoResultadoOcr)
             }
@@ -146,6 +175,10 @@ class GalleryFragment : Fragment() {
 
         btnVerCSV.setOnClickListener {
             Log.d(TAG, "btnVerCSV clickeado")
+            if (ultimoResultadoOcr == null) {
+                Toast.makeText(requireContext(), requireContext().getString(R.string.exportar_no_texto), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             exportarConCredito {
                 exportManager.compartirCSV(textoDetectado, ultimoResultadoOcr)
             }
@@ -161,6 +194,92 @@ class GalleryFragment : Fragment() {
         btnVerCSV.isEnabled = false
         btnVerTextoDetectado.isEnabled = false
         btnOtraPasada.visibility = android.view.View.GONE
+
+        // --- Botón seleccionar PDF ---
+        btnAbrirPdf = view.findViewById(R.id.btnAbrirPdf)
+        btnAbrirPdf.setOnClickListener {
+            abrirSelectorPdf()
+        }
+
+        // --- Controles de navegación de PDF ---
+        layoutControlesPdf = view.findViewById(R.id.layoutControlesPdf)
+        btnPdfAnterior = view.findViewById(R.id.btnPdfAnterior)
+        btnPdfSiguiente = view.findViewById(R.id.btnPdfSiguiente)
+        txtPaginaPdf = view.findViewById(R.id.txtPaginaPdf)
+        btnProcesarPdf = view.findViewById(R.id.btnProcesarPdf)
+        btnExportarXlsxPdf = view.findViewById(R.id.btnExportarXlsxPdf)
+
+        btnExportarXlsxPdf.setOnClickListener {
+            val estructuras = exportManager.estructuraPdfCombinada
+            if (estructuras.isEmpty()) {
+                Toast.makeText(requireContext(), "No hay tabla de PDF para exportar a XLSX", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            // Pedir al usuario un nombre de archivo antes de guardar
+            val input = EditText(requireContext())
+            input.setText("escaner_resultados_pdf.xlsx")
+            input.setSelectAllOnFocus(true)
+            var dialogo: androidx.appcompat.app.AlertDialog? = null
+            dialogo = androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle("Guardar XLSX como")
+                .setMessage("Escribe el nombre del archivo (con extensión .xlsx):")
+                .setView(input)
+                .setPositiveButton("Guardar") { _, _ ->
+                    val nombre = input.text.toString().trim()
+                    if (nombre.isEmpty()) {
+                        Toast.makeText(requireContext(), "El nombre del archivo no puede estar vacío", Toast.LENGTH_SHORT).show()
+                        return@setPositiveButton
+                    }
+                    if (!nombre.lowercase().endsWith(".xlsx")) {
+                        Toast.makeText(requireContext(), "El nombre debe terminar en .xlsx", Toast.LENGTH_SHORT).show()
+                        return@setPositiveButton
+                    }
+                    val directorio = File(requireContext().getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), "EscanerCSV")
+                    if (!directorio.exists()) directorio.mkdirs()
+                    val archivo = File(directorio, nombre)
+                    if (archivo.exists()) {
+                        // No cerrar el formulario: mantener el diálogo abierto para que el usuario cambie el nombre
+                        Toast.makeText(requireContext(), "El nombre del archivo está en uso, cambie el nombre", Toast.LENGTH_LONG).show()
+                        return@setPositiveButton
+                    }
+                    // Nombre disponible: proceder a generar y guardar
+                    dialogo?.dismiss()
+                    generarYGuardarXlsxPdf(estructuras, archivo)
+                }
+                .setNegativeButton("Cancelar") { _, _ -> }
+                .create()
+            dialogo?.show()
+        }
+
+        btnPdfAnterior.setOnClickListener {
+            if (paginaActualPdf > 0) {
+                paginaActualPdf--
+                mostrarPaginaPdf(paginaActualPdf)
+            }
+        }
+
+        btnPdfSiguiente.setOnClickListener {
+            if (paginaActualPdf < totalPaginasPdf - 1) {
+                paginaActualPdf++
+                mostrarPaginaPdf(paginaActualPdf)
+            }
+        }
+
+        btnProcesarPdf.setOnClickListener {
+            dialogoCarga.show()
+            btnGuardarCSV.isEnabled = false
+            btnVerCSV.isEnabled = false
+            btnVerTextoDetectado.isEnabled = false
+
+            val uriPdf = uriPdfSeleccionada
+            if (uriPdf != null) {
+                procesarPaginaPdfConPdfBox(uriPdf, paginaActualPdf)
+            } else {
+                dialogoCarga.dismiss()
+                txtEstado.text = requireContext().getString(R.string.pdf_error_render)
+            }
+        }
 
         dialogoCarga = MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.dialogo_procesando_titulo)
@@ -181,6 +300,15 @@ class GalleryFragment : Fragment() {
         super.onResume()
         val modoNube = prefs.getBoolean("modo_nube", false)
         txtAvisoModoSinConexion.visibility = if (modoNube) View.GONE else View.VISIBLE
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        // Reciclar bitmap del PDF para evitar fuga de memoria
+        bitmapPaginaPdf?.recycle()
+        bitmapPaginaPdf = null
+        // Cerrar documentos PDF cacheados para liberar memoria y archivos temporales
+        pdfTableExtractor.cerrarTodosLosDocumentos()
     }
 
     private fun permisosConcedidos(): Boolean {
@@ -363,6 +491,146 @@ class GalleryFragment : Fragment() {
             }
             contenidoCsvPendiente = null
         }
+
+        if (requestCode == CODIGO_ABRIR_PDF) {
+            if (resultCode == Activity.RESULT_OK && data != null) {
+                val uriSeleccionada = data.data
+                if (uriSeleccionada != null) {
+                    uriPdfSeleccionada = uriSeleccionada
+                    uriImagenSeleccionada = uriSeleccionada
+                    textoDetectado = ""
+                    txtTextoDetectado.text = ""
+                    btnGuardarCSV.isEnabled = false
+                    btnVerCSV.isEnabled = false
+                    btnVerTextoDetectado.isEnabled = false
+                    btnOtraPasada.visibility = android.view.View.GONE
+                    imgVistaPrevia.visibility = View.GONE
+                    layoutControlesPdf.visibility = View.GONE
+                    btnProcesarPdf.visibility = View.GONE
+                    btnExportarXlsxPdf.visibility = View.GONE
+                    bitmapPaginaPdf = null
+                    exportManager.estructuraPdf.clear()
+                    pdfTableExtractor.cerrarTodosLosDocumentos()
+
+                    java.lang.Thread {
+                        val total = pdfRenderer.contarPaginas(uriSeleccionada)
+                        requireActivity().runOnUiThread {
+                            totalPaginasPdf = total
+                            paginaActualPdf = 0
+                            if (total > 0) {
+                                txtEstado.text = "PDF cargado: $total página(s)"
+                                mostrarPaginaPdf(0)
+                            } else {
+                                txtEstado.text = requireContext().getString(R.string.pdf_no_es_pdf)
+                            }
+                        }
+                    }.start()
+                }
+            }
+        }
+    }
+
+    private fun abrirSelectorPdf() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "application/pdf"
+        }
+        startActivityForResult(intent, CODIGO_ABRIR_PDF)
+    }
+
+    /** Renderiza y muestra la página actual del PDF en la vista previa,
+     *  y procesa automáticamente con PDFBox para extraer tablas. */
+    private fun mostrarPaginaPdf(pagina: Int) {
+        val uriPdf = uriPdfSeleccionada ?: return
+        dialogoCarga.show()
+        btnGuardarCSV.isEnabled = false
+        btnVerCSV.isEnabled = false
+        btnVerTextoDetectado.isEnabled = false
+
+        java.lang.Thread {
+            try {
+                val bitmap = pdfRenderer.renderizarPagina(uriPdf, pagina)
+                requireActivity().runOnUiThread {
+                    dialogoCarga.dismiss()
+                    // Reciclar bitmap anterior para evitar fuga de memoria
+                    bitmapPaginaPdf?.recycle()
+                    if (bitmap != null) {
+                        bitmapPaginaPdf = bitmap
+                        imgVistaPrevia.setImageBitmap(bitmap)
+                        imgVistaPrevia.visibility = View.VISIBLE
+                        layoutControlesPdf.visibility = View.VISIBLE
+                        btnProcesarPdf.visibility = View.VISIBLE
+                        txtPaginaPdf.text = requireContext().getString(
+                            R.string.pdf_pagina, pagina + 1, totalPaginasPdf
+                        )
+                        viewModel.setEstadoPdf(
+                            uriPdf,
+                            uriPdf.lastPathSegment ?: "documento.pdf",
+                            totalPaginasPdf
+                        )
+                        txtEstado.text = "Página ${pagina + 1} de $totalPaginasPdf cargada"
+                    } else {
+                        txtEstado.text = requireContext().getString(R.string.pdf_error_render)
+                    }
+                }
+
+                // Procesar automáticamente con PDFBox para extraer tablas de esta página
+                procesarPaginaPdfConPdfBox(uriPdf, pagina)
+            } catch (e: Exception) {
+                Log.e(TAG, "Error renderizando página PDF", e)
+                requireActivity().runOnUiThread {
+                    dialogoCarga.dismiss()
+                    txtEstado.text = requireContext().getString(R.string.pdf_error_render)
+                }
+            }
+        }.start()
+    }
+
+    /** Extrae tablas de la página actual del PDF usando PDFBox (coordenadas X/Y).
+     *  Si encuentra tablas válidas, las guarda en exportManager.estructuraPdf y habilita
+     *  la exportación a XLSX. Si no encuentra tablas, deja el botón PROCESAR ESTA PÁGINA
+     *  disponible para fallback a OCR. */
+    private fun procesarPaginaPdfConPdfBox(uriPdf: Uri, pagina: Int) {
+        java.lang.Thread {
+            try {
+                val estructuras = pdfTableExtractor.extraerTablaDePaginaUri(uriPdf, pagina)
+                requireActivity().runOnUiThread {
+                    if (estructuras.isNotEmpty()) {
+                        // Tabla extraída con éxito desde PDF - guardar para exportar XLSX
+                        exportManager.estructuraPdf[pagina] = estructuras
+                        val todasFilas = estructuras.flatMap { it.filas }
+                        val textoBuilder = StringBuilder()
+                        for (fila in todasFilas) {
+                            textoBuilder.append(fila.joinToString(" | ") { it.texto })
+                            textoBuilder.append("\n")
+                        }
+                        textoDetectado = textoBuilder.toString()
+                        txtTextoDetectado.text = textoDetectado
+                        ultimoResultadoOcr = null
+                        btnGuardarCSV.isEnabled = true
+                        btnVerCSV.isEnabled = true
+                        btnVerTextoDetectado.isEnabled = true
+                        btnExportarXlsxPdf.visibility = View.VISIBLE
+                        txtEstado.text = "Tabla extraída del PDF: ${todasFilas.size} filas"
+
+                        // Ocultar controles de OCR que no aplican al flujo PDF
+                        btnOtraPasada.visibility = android.view.View.GONE
+                    } else {
+                        // No se encontró tabla con PDFBox: dejar botón PROCESAR para fallback OCR
+                        exportManager.estructuraPdf.remove(pagina)
+                        btnExportarXlsxPdf.visibility = View.GONE
+                        txtEstado.text = "No se detectó tabla en la página ${pagina + 1}"
+                    }
+                    dialogoCarga.dismiss()
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error procesando PDF con PDFBox", e)
+                requireActivity().runOnUiThread {
+                    dialogoCarga.dismiss()
+                    txtEstado.text = "Error procesando PDF: ${e.message ?: "desconocido"}"
+                }
+            }
+        }.start()
     }
 
     private fun cargarBitmapDesdeUri(uri: Uri): Bitmap? {
@@ -371,6 +639,62 @@ class GalleryFragment : Fragment() {
         } catch (e: Exception) {
             null
         }
+    }
+
+    /** Genera el XLSX desde las estructuras de tabla, lo guarda en el archivo indicado y lo abre automáticamente. */
+    private fun generarYGuardarXlsxPdf(estructuras: List<TableDetector.TableStructure>, archivo: File) {
+        dialogoCarga.show()
+        btnGuardarCSV.isEnabled = false
+        btnVerCSV.isEnabled = false
+        btnVerTextoDetectado.isEnabled = false
+
+        java.lang.Thread {
+            try {
+                val estilo = viewModel.estiloTabla.value
+                val uriLocal = uriPdfSeleccionada
+                val xlsx = if (uriLocal != null && pdfTableExtractor.coordenadasYImprecises(uriLocal)) {
+                    // Fallback: texto plano cuando las coordenadas Y son imprecisas
+                    val lineas = pdfTableExtractor.extraerTextoPlano(uriLocal)
+                    exportManager.generarXlsxDesdeTextoPlano(lineas, "ccaa", estilo)
+                } else {
+                    exportManager.generarXlsxDesdePdfMulti(estructuras, "Pagina", estilo)
+                }
+
+                // Escribir XLSX a disco en hilo de fondo (no bloquear la UI)
+                if (archivo.exists()) archivo.delete()
+                archivo.parentFile.mkdirs()
+                FileOutputStream(archivo).use { salida ->
+                    salida.write(xlsx)
+                    salida.flush()
+                }
+
+                requireActivity().runOnUiThread {
+                    dialogoCarga.dismiss()
+                    txtEstado.text = "XLSX guardado en: ${archivo.absolutePath}"
+                    Toast.makeText(requireContext(), "XLSX guardado", Toast.LENGTH_LONG).show()
+                    val uriXlsx = androidx.core.content.FileProvider.getUriForFile(
+                        requireContext(), "com.MGP.escanercsv.fileprovider", archivo)
+                    viewModel.setEstado(archivo.name, uriXlsx, archivo.name)
+
+                    // Abrir el XLSX generado con una app compatible (Excel, WPS, LibreOffice, etc.)
+                    try {
+                        val abrir = Intent(Intent.ACTION_VIEW).apply {
+                            setDataAndType(uriXlsx, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        requireContext().startActivity(abrir)
+                    } catch (e: android.content.ActivityNotFoundException) {
+                        Toast.makeText(requireContext(), "No hay app instalada para abrir archivos XLSX", Toast.LENGTH_LONG).show()
+                    }
+                }
+            } catch (e: Exception) {
+                requireActivity().runOnUiThread {
+                    dialogoCarga.dismiss()
+                    txtEstado.text = "Error exportando XLSX: ${e.message ?: "desconocido"}"
+                    Toast.makeText(requireContext(), "Error XLSX: ${e.message ?: "desconocido"}", Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
     }
 
     private fun obtenerNombreArchivoDesdeUri(uri: Uri): String {
@@ -399,6 +723,8 @@ class GalleryFragment : Fragment() {
         dialogoCarga.show()
 
         java.lang.Thread {
+            // Preprocesamiento desactivado por defecto para no romper el OCR.
+            // Se puede reactivar desde ImagePreprocessor.procesar() si es necesario.
             val ocrResult = ocrManager.reconocer(bitmap)
             requireActivity().runOnUiThread {
                 dialogoCarga.dismiss()

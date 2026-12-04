@@ -26,6 +26,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.MGP.escanercsv.ocr.OcrManager
 import com.MGP.escanercsv.ocr.OcrResult
+import com.MGP.escanercsv.ocr.ImagePreprocessor
 import com.google.mlkit.vision.text.Text
 import com.MGP.escanercsv.tabla.estilo.TablaEstiloDetector
 import com.MGP.escanercsv.credito.CreditosStore
@@ -137,6 +138,10 @@ class CameraFragment : Fragment() {
 
         btnGuardarCSV.setOnClickListener {
             Log.d(TAG, "btnGuardarCSV clickeado")
+            if (ultimoResultadoOcr == null) {
+                Toast.makeText(requireContext(), requireContext().getString(R.string.exportar_no_texto), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             exportarConCredito {
                 exportManager.exportarACsv(textoDetectado, ultimoResultadoOcr)
             }
@@ -144,6 +149,10 @@ class CameraFragment : Fragment() {
 
         btnVerCSV.setOnClickListener {
             Log.d(TAG, "btnVerCSV clickeado")
+            if (ultimoResultadoOcr == null) {
+                Toast.makeText(requireContext(), requireContext().getString(R.string.exportar_no_texto), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             exportarConCredito {
                 exportManager.compartirCSV(textoDetectado, ultimoResultadoOcr)
             }
@@ -385,6 +394,8 @@ class CameraFragment : Fragment() {
         dialogoCarga.show()
 
         java.lang.Thread {
+            // Preprocesamiento desactivado por defecto para no romper el OCR.
+            // Se puede reactivar desde ImagePreprocessor.procesar() si es necesario.
             val ocrResult = ocrManager.reconocer(bitmap)
             requireActivity().runOnUiThread {
                 dialogoCarga.dismiss()

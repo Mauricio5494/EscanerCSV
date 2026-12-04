@@ -5,7 +5,7 @@ Aplicación Android para escanear documentos con OCR y exportar los resultados a
 [Español](#escanercsv-es) [English](#escanercsv-en)
 
 ![Android](https://img.shields.io/badge/Android-29%2B-green?style=for-the-badge)
-![Versión](https://img.shields.io/badge/v0.0.3b-3-blue?style=for-the-badge)
+![Versión](https://img.shields.io/badge/v0.0.4b-Experimental-blue?style=for-the-badge)
 
 ---
 
@@ -67,11 +67,11 @@ Para compilar y ejecutar la app en tu propio dispositivo:
 
 ### Instalación
 
-Descarga el APK de la última versión (v0.0.3b-3) desde las releases del repositorio e instálalo en un dispositivo Android con depuración USB activada, o transfiere el archivo e instálalo manualmente.
+Descarga el APK de la última versión (v0.0.4b-Experimental) desde las releases del repositorio e instálalo en un dispositivo Android con depuración USB activada, o transfiere el archivo e instálalo manualmente.
 
 ### Versión actual
 
-v0.0.3b-3
+v0.0.4b-Experimental
 
 ---
 
@@ -136,11 +136,11 @@ To compile and run the app on your own device:
 
 ### Installation
 
-Download the APK from the latest release (v0.0.3b-3) in the repository releases and install it on an Android device with USB debugging enabled, or transfer the file and install it manually.
+Download the APK from the latest release (v0.0.4b-Experimental) in the repository releases and install it on an Android device with USB debugging enabled, or transfer the file and install it manually.
 
 ### Current version
 
-v0.0.3b-3
+v0.0.4b-Experimental
 
 ### Licencia
 

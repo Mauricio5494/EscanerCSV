@@ -54,6 +54,18 @@
                     app:cornerRadius="24dp"
                     android:layout_marginTop="24dp" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAbrirPdf"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_abrir_pdf"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/purple_700"
+                    android:textColor="@color/white"
+                    app:cornerRadius="24dp"
+                    android:layout_marginTop="12dp" />
+
                 <ImageView
                     android:id="@+id/imgVistaPrevia"
                     android:layout_width="match_parent"
@@ -63,6 +75,69 @@
                     android:scaleType="centerInside"
                     android:layout_marginTop="24dp"
                     android:visibility="gone" />
+
+                <!-- Controles de navegación de PDF -->
+                <LinearLayout
+                    android:id="@+id/layoutControlesPdf"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:layout_marginTop="16dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPdfAnterior"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pdf_btn_anterior"
+                        app:backgroundTint="@color/teal_700"
+                        android:textColor="@color/white"
+                        app:cornerRadius="20dp" />
+
+                    <TextView
+                        android:id="@+id/txtPaginaPdf"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Página 1 de 1"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginHorizontal="12dp"
+                        android:textColor="#333333" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPdfSiguiente"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pdf_btn_siguiente"
+                        app:backgroundTint="@color/teal_700"
+                        android:textColor="@color/white"
+                        app:cornerRadius="20dp" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProcesarPdf"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pdf_btn_procesar"
+                    app:backgroundTint="@color/purple_700"
+                    android:textColor="@color/white"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:visibility="gone"
+                    app:cornerRadius="24dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportarXlsxPdf"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pdf_btn_exportar_xlsx"
+                    app:backgroundTint="@color/teal_700"
+                    android:textColor="@color/white"
+                    android:layout_marginBottom="12dp"
+                    android:visibility="gone"
+                    app:cornerRadius="24dp" />
 
                 <TextView
                     android:id="@+id/txtEtiquetaTexto"

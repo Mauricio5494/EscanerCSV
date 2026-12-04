@@ -64,6 +64,9 @@ class OptionsFragment : Fragment() {
         private const val PREF_CREDITOS_NUBE = "creditos_nube"
         private const val PREF_ESTADO_ACTIVACION = "estado_activacion"
         private const val PREF_MOTOR_NUBE = "motor_nube"
+
+        // Preprocesamiento de imagen para OCR
+        private const val PREF_PREPROCESAR = "preprocesar_imagen"
     }
 
     override fun onCreateView(

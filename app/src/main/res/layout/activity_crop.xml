@@ -171,6 +171,34 @@
 
     </LinearLayout>
 
+    <!-- Botón opcional: Activar bitmapeado (aparece solo después del recorte) -->
+    <LinearLayout
+        android:id="@+id/panelBitmapeado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1a1a1a"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/btnActivarBitmapeado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_activar_bitmapeado"
+            android:textColor="#00e5ff"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:background="#3300e5ff"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </LinearLayout>
+
     <!-- Barra inferior: Cancelar | separador | Aceptar -->
     <LinearLayout
         android:id="@+id/panelControlesInferior"

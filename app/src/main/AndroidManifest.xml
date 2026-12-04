@@ -51,6 +51,10 @@
             android:exported="false"
             android:theme="@style/Theme.EscanerCSV"
             android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".PreprocesamientoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.EscanerCSV" />
     </application>
 
 </manifest>
